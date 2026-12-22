@@ -85,9 +85,12 @@
     try { localStorage.setItem(KEY, JSON.stringify(plan)); saved = true; } catch (e) { saved = false; }
   }
   var msg = $(".fp-msg");
+  var acted = false;
+  ["pointerdown", "keydown"].forEach(function (ev) { document.addEventListener(ev, function () { acted = true; }, { once: true, passive: true }); });
   function say(t, bad) {
     empty(msg); msg.className = "fp-msg" + (bad ? " bad" : "");
     msg.appendChild(el("span", "", t));
+    if (acted && msg.scrollIntoView) { msg.style.setProperty("scroll-margin-top", "110px"); msg.scrollIntoView({ block: "nearest" }); }
     if (!bad && !saved) { msg.appendChild(el("span", "", "This browser is not letting us save, so print or copy the plan before you leave.")); }
   }
   function offer(t, back) {
@@ -108,7 +111,7 @@
     if (t.o == null) { node.textContent = "No due date"; return; }
     if (!mv) { node.textContent = "Set the moving day to see the date"; return; }
     var d = add(mv, t.o), late = d < today() && !t.k;
-    node.textContent = fmt(d) + (late ? ": date has passed" : "");
+    node.textContent = fmt(d) + (late ? (mv >= today() ? ": do this now" : ": date has passed") : "");
     if (late) { node.className += " late"; }
   }
 

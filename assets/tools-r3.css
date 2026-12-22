@@ -72,3 +72,5 @@
  .fp-print tr{break-inside:avoid}
  .fp-print .c{width:44px}.fp-print .w{width:24%}.fp-print .d{width:22%}
 }
+
+.fp-card.fp-stage{margin-bottom:18px}
